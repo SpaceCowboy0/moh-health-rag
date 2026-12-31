@@ -9,18 +9,22 @@ Ask health awareness questions in Arabic or English and get answers with sources
 1. **Ingest:** downloads the official PDFs and pages listed in `sources.json`, extracts the text and splits it into overlapping chunks.
 2. **Retrieve:** combines multilingual embeddings with BM25 keyword search, using reciprocal rank fusion and Arabic text normalization.
 3. **Refuse:** if nothing is similar enough, it says so and does not call the language model.
-4. **Answer:** a local model (Ollama) answers only from the retrieved passages. An answer without valid citations is replaced by the passages themselves.
+4. **Answer:** a local model in LM Studio answers only from the retrieved passages. An answer without valid citations is replaced by the passages themselves.
 
 ## Run it
+
+1. In [LM Studio](https://lmstudio.ai), download and load a chat model that handles Arabic, such as Qwen2.5 7B Instruct. Then start the local server from the Developer tab.
+2. Run:
 
 ```bash
 pip install -r requirements.txt
 python -m rag.ingest
-ollama pull qwen2.5:3b
 streamlit run app.py
 ```
 
-Without Ollama, the app still works and shows the closest passages.
+The app uses the first chat model that LM Studio lists. To choose another one, set `LMSTUDIO_MODEL` to its identifier.
+
+Without LM Studio, the app still works and shows the closest passages.
 
 ## Tests
 
