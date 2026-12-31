@@ -1,0 +1,15 @@
+[
+ {"id":"diabetes-en","title":"Diabetes","lang":"en","url":"https://www.moh.gov.sa/en/awarenessplateform/ChronicDisease/Documents/Diabetes.pdf"},
+ {"id":"hypertension-en","title":"High Blood Pressure Awareness","lang":"en","url":"https://www.moh.gov.sa/en/awarenessplateform/chronicdisease/pages/hypertension.aspx"},
+ {"id":"asthma-en","title":"Asthma Awareness","lang":"en","url":"https://www.moh.gov.sa/en/awarenessplateform/chronicdisease/pages/asthma.aspx"},
+ {"id":"eczema-en","title":"Eczema Awareness","lang":"en","url":"https://www.moh.gov.sa/en/awarenessplateform/varioustopics/pages/eczema.aspx"},
+ {"id":"heart-attack-en","title":"Heart Attacks","lang":"en","url":"https://www.moh.gov.sa/en/healthawareness/educationalcontent/diseases/heartcirculatory/pages/heart-attacks.aspx"},
+ {"id":"prediabetes-ar","title":"دليل مرحلة ما قبل السكري","lang":"ar","url":"https://www.moh.gov.sa/Documents/2019-11-18-001.pdf"},
+ {"id":"diabetes-ar","title":"دليل السكري والتحكم به","lang":"ar","url":"https://www.moh.gov.sa/awarenessplateform/ChronicDisease/Documents/DiabetesGuidance-2021.pdf"},
+ {"id":"hypertension-ar","title":"دليل ارتفاع ضغط الدم","lang":"ar","url":"https://www.moh.gov.sa/awarenessplateform/ChronicDisease/Documents/Hypertension.pdf"},
+ {"id":"cholesterol-ar","title":"دليل ارتفاع الكولسترول في الدم","lang":"ar","url":"https://www.moh.gov.sa/awarenessplateform/ChronicDisease/Documents/Hypercholesterolemia.pdf"},
+ {"id":"ckd-ar","title":"دليل أمراض الكلى المزمنة","lang":"ar","url":"https://www.moh.gov.sa/awarenessplateform/ChronicDisease/Documents/CKD.pdf"},
+ {"id":"stroke-ar","title":"دليل السكتة الدماغية","lang":"ar","url":"https://www.moh.gov.sa/awarenessplateform/ChronicDisease/Documents/Stroke.pdf"},
+ {"id":"asthma-ar","title":"دليل الربو","lang":"ar","url":"https://www.moh.gov.sa/awarenessplateform/VariousTopics/Documents/Asthma.pdf"},
+ {"id":"vitiligo-ar","title":"دليل البهاق","lang":"ar","url":"https://www.moh.gov.sa/awarenessplateform/VariousTopics/Documents/Vitiligo.pdf"}
+]
