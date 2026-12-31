@@ -7,8 +7,8 @@ INDEX_DIR = ROOT / "data" / "index"
 SOURCES = ROOT / "sources.json"
 
 EMBED_MODEL = os.getenv("EMBED_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
+LMSTUDIO_URL = os.getenv("LMSTUDIO_URL", "http://localhost:1234/v1")
+LMSTUDIO_MODEL = os.getenv("LMSTUDIO_MODEL")
 
 # The embedding model reads about 128 tokens, so chunks stay short.
 CHUNK_WORDS = 80

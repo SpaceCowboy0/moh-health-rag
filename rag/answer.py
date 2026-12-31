@@ -31,14 +31,24 @@ def is_urgent(question):
     return any(" ".join(tokenize(phrase)) in words for phrase in URGENT)
 
 
+def pick_model():
+    if config.LMSTUDIO_MODEL:
+        return config.LMSTUDIO_MODEL
+    response = requests.get(f"{config.LMSTUDIO_URL}/models", timeout=10)
+    response.raise_for_status()
+    models = [m["id"] for m in response.json()["data"] if "embed" not in m["id"].lower()]
+    if not models:
+        raise requests.RequestException("No chat model is available in LM Studio")
+    return models[0]
+
+
 def generate(question, passages, language):
     context = "\n\n".join(f"[{i}] {p['title']}: {p['text']}" for i, p in enumerate(passages, 1))
     response = requests.post(
-        f"{config.OLLAMA_URL}/api/chat",
+        f"{config.LMSTUDIO_URL}/chat/completions",
         json={
-            "model": config.OLLAMA_MODEL,
-            "stream": False,
-            "options": {"temperature": 0},
+            "model": pick_model(),
+            "temperature": 0,
             "messages": [
                 {"role": "system", "content": RULES.format(language=language)},
                 {"role": "user", "content": f"Passages:\n{context}\n\nQuestion: {question}"},
@@ -47,7 +57,7 @@ def generate(question, passages, language):
         timeout=180,
     )
     response.raise_for_status()
-    return response.json()["message"]["content"].strip()
+    return (response.json()["choices"][0]["message"]["content"] or "").strip()
 
 
 def has_valid_citations(text, count):
